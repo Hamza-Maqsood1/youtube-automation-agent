@@ -61,7 +61,7 @@ Open `http://localhost:3456`. The guided walkthrough explains each provider choi
 - A **Google account** and **YouTube Data API** OAuth credentials (free)
 - **At least one AI text provider key** (Gemini has a free tier)
 - **FFmpeg** - installed automatically via `ffmpeg-static`
-- *(Optional)* Python 3.9+ and DarkzSEO for the discoverability preflight
+- *(Optional)* Python 3.9+ for the discoverability preflight
 
 ## How it works
 
@@ -90,7 +90,7 @@ graph TD
 | **Thumbnail Designer** | Creates thumbnails and A/B variants |
 | **SEO Optimizer** | Titles, descriptions, tags, chapters |
 | **Production** | Coordinates TTS narration, visuals, and FFmpeg video assembly |
-| **Discoverability** | Optional advisory GEO/AIO/AEO content audits via DarkzSEO |
+| **Discoverability** | Optional advisory GEO/AIO/AEO content audits |
 | **Publishing** | Uploads, schedules, and manages the queue |
 | **Analytics** | Tracks performance and feeds evidence-backed learnings to strategy |
 
@@ -157,10 +157,6 @@ The agent records the TTS provider, model, external task, generation time, cost 
 ### Review research and provenance
 Each production has an **Evidence desk**. Autonomous research carries exact YouTube source metadata into the production, and AI scripts list the factual claims that need review. A claim can be approved only when it links to a verified source; unsupported claims stay blocking unless intentionally waived with a note. Use the altered/synthetic-media control when a video needs YouTube disclosure - the value flows into the upload request.
 
-### Discoverability preflight (optional)
-Each saved production can receive an advisory **DarkzSEO Discoverability Preflight**. The adapter sends a canonical content package to DarkzSEO's JSON API and stores the engine and schema versions, severity summary, stable rule IDs, and findings in SQLite. Findings are advisory - keep a useful one actionable or dismiss a false positive with a reason that carries forward. Missing Python, an unavailable install, timeouts, and schema mismatches are explicit and never block publication.
-
-Install DarkzSEO 1.4+ into Python or point `DARKZSEO_PATH` at `darkzseo.py`. The adapter uses a shell-free child process over JSON stdin/stdout.
 
 ### Run the Autonomous Channel Operator
 Describe the channel **outcome**, not a task list: objective, audience, pillars, cadence, success metric, and boundaries. The operator refreshes YouTube trend and competitor signals, checks recent topics, builds an evidence-labeled editorial plan, and sends each planned video through the full pipeline. Finished videos still wait for factual review, media-rights confirmation, and approval - autonomy never bypasses the gates, and simulated videos cannot publish.
