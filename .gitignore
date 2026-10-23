@@ -95,3 +95,6 @@ data/thumbnails/
 # Screenshots for the README (allow these PNGs)
 !assets/screenshots/
 !assets/screenshots/*.png
+
+
+/.claude/launch.json
